@@ -71,5 +71,4 @@ If a repository named `az104-study-lab` already exists, use `git remote add orig
 ## Notes
 
 - Do not treat local quiz accuracy as an official exam-readiness score.
-- This app is deliberately separate from your existing Spanish project.
 - Original implementation inspired by the general quiz concept in [AssafWaknin/quiz-app](https://github.com/AssafWaknin/quiz-app); the app uses its own question bank and implementation.
