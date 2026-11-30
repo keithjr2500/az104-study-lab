@@ -34,7 +34,7 @@ Open **http://127.0.0.1:5000** in your browser. Do not use Flask's development s
 docker compose up --build -d
 ```
 
-Open **http://127.0.0.1:5000**. Docker Compose binds only to localhost by default; it does **not** publish the app publicly.
+Open **http://127.0.0.1:5001**. Docker Compose binds only to localhost by default; it does **not** publish the app publicly.
 
 ## Run tests
 
