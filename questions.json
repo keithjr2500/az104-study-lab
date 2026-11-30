@@ -1,0 +1,632 @@
+[
+  {
+    "id": 1,
+    "domain": "Identity and governance",
+    "topic": "RBAC",
+    "prompt": "A user must restart VMs in a specific resource group but must not create or delete them. Which built-in role is most appropriate?",
+    "options": {
+      "A": "Virtual Machine Contributor",
+      "B": "Reader",
+      "C": "Contributor",
+      "D": "Owner"
+    },
+    "answer": "A",
+    "explanation": "Virtual Machine Contributor can manage virtual machines, including start and restart actions. It also grants broader VM management rights; consider a custom role for strict restart-only permissions.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 2,
+    "domain": "Identity and governance",
+    "topic": "RBAC",
+    "prompt": "An RBAC assignment at the subscription scope will normally apply to which resources?",
+    "options": {
+      "A": "Only Entra users",
+      "B": "Only existing VMs",
+      "C": "Resources in every resource group in that subscription",
+      "D": "Only resource groups created after assignment"
+    },
+    "answer": "C",
+    "explanation": "Azure RBAC permissions inherit downward from the scope: management group, subscription, resource group, or individual resource.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 3,
+    "domain": "Identity and governance",
+    "topic": "Resource locks",
+    "prompt": "What prevents accidental deletion of a production resource group while allowing authorized updates?",
+    "options": {
+      "A": "A tag",
+      "B": "An Azure budget",
+      "C": "ReadOnly lock",
+      "D": "CanNotDelete lock"
+    },
+    "answer": "D",
+    "explanation": "CanNotDelete locks allow read and write operations but prohibit deletion. ReadOnly locks also block changes.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 4,
+    "domain": "Identity and governance",
+    "topic": "Azure Policy",
+    "prompt": "Your organization needs to audit storage accounts that do not meet a required configuration. Which capability should you use?",
+    "options": {
+      "A": "Azure Cost Management",
+      "B": "Azure Advisor only",
+      "C": "Azure Monitor metric alert",
+      "D": "Azure Policy"
+    },
+    "answer": "D",
+    "explanation": "Azure Policy evaluates resources against rules and can audit noncompliant resources.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 5,
+    "domain": "Identity and governance",
+    "topic": "Entra ID",
+    "prompt": "Which feature lets eligible users reset their own forgotten passwords after completing authentication checks?",
+    "options": {
+      "A": "Azure Bastion",
+      "B": "Self-service password reset (SSPR)",
+      "C": "Azure Resource Manager",
+      "D": "Network Watcher"
+    },
+    "answer": "B",
+    "explanation": "Microsoft Entra SSPR allows users to reset passwords according to configured registration and authentication policies.",
+    "difficulty": "Foundational"
+  },
+  {
+    "id": 6,
+    "domain": "Identity and governance",
+    "topic": "Governance",
+    "prompt": "You need to apply governance policies across multiple subscriptions centrally. What is the appropriate scope above a subscription?",
+    "options": {
+      "A": "Network security group",
+      "B": "Resource group",
+      "C": "Management group",
+      "D": "Availability set"
+    },
+    "answer": "C",
+    "explanation": "Management groups organize subscriptions and let you apply governance, including policy and RBAC, across them.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 7,
+    "domain": "Identity and governance",
+    "topic": "Cost management",
+    "prompt": "Which Azure feature notifies you when spending reaches configured thresholds?",
+    "options": {
+      "A": "Azure Policy deny effect",
+      "B": "Traffic Manager",
+      "C": "Budgets in Cost Management",
+      "D": "Virtual machine availability sets"
+    },
+    "answer": "C",
+    "explanation": "Budgets in Azure Cost Management support alert thresholds for spending or forecasted spending.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 8,
+    "domain": "Identity and governance",
+    "topic": "RBAC",
+    "prompt": "Which built-in role can manage access to Azure resources, without automatically getting permissions to manage all resource settings?",
+    "options": {
+      "A": "Monitoring Reader",
+      "B": "Role Based Access Control Administrator",
+      "C": "Virtual Machine User Login",
+      "D": "Reader"
+    },
+    "answer": "B",
+    "explanation": "Role Based Access Control Administrator manages Azure role assignments and has permissions scoped to RBAC access administration, unlike Reader.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 9,
+    "domain": "Storage",
+    "topic": "Storage redundancy",
+    "prompt": "A storage account needs zone-resilient synchronous copies within one Azure region. Which option meets this goal?",
+    "options": {
+      "A": "LRS",
+      "B": "ZRS",
+      "C": "GRS",
+      "D": "RA-GRS"
+    },
+    "answer": "B",
+    "explanation": "Zone-redundant storage synchronously copies data across availability zones in the primary region.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 10,
+    "domain": "Storage",
+    "topic": "Blob storage",
+    "prompt": "You need to automatically move blobs to a cooler access tier based on age. What should you configure?",
+    "options": {
+      "A": "VNet peering",
+      "B": "Lifecycle management rules",
+      "C": "Azure Bastion",
+      "D": "A VM scale set"
+    },
+    "answer": "B",
+    "explanation": "Blob lifecycle management rules can move eligible blobs between access tiers based on conditions such as age.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 11,
+    "domain": "Storage",
+    "topic": "Blob storage",
+    "prompt": "A user accidentally deletes a blob. Which feature can preserve a deleted blob for a retention period?",
+    "options": {
+      "A": "Azure DNS",
+      "B": "Blob snapshots only",
+      "C": "Blob soft delete",
+      "D": "LRS"
+    },
+    "answer": "C",
+    "explanation": "Blob soft delete retains deleted blobs for the configured retention period, allowing recovery.",
+    "difficulty": "Foundational"
+  },
+  {
+    "id": 12,
+    "domain": "Storage",
+    "topic": "Storage access",
+    "prompt": "You want to delegate limited, time-bound access to one storage container without sharing the storage account key. What should you issue?",
+    "options": {
+      "A": "A VM admin password",
+      "B": "The subscription ID",
+      "C": "An availability zone",
+      "D": "A shared access signature (SAS)"
+    },
+    "answer": "D",
+    "explanation": "A SAS can grant constrained permissions and expiry to Azure Storage resources. Prefer user delegation SAS when suitable.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 13,
+    "domain": "Storage",
+    "topic": "Azure Files",
+    "prompt": "Your team needs a managed SMB file share accessible by multiple Windows VMs. Which service is the best match?",
+    "options": {
+      "A": "Azure Files",
+      "B": "Azure Blob archive tier",
+      "C": "Azure DNS",
+      "D": "Azure Container Instances"
+    },
+    "answer": "A",
+    "explanation": "Azure Files supplies managed SMB file shares, including options for identity-based access.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 14,
+    "domain": "Storage",
+    "topic": "Storage access",
+    "prompt": "How can you prevent direct access to a storage account from unapproved public networks?",
+    "options": {
+      "A": "Availability sets",
+      "B": "Storage firewall and network rules",
+      "C": "A resource tag",
+      "D": "A budget alert"
+    },
+    "answer": "B",
+    "explanation": "Storage firewall and network rules can restrict allowed network origins. Private endpoints can provide private connectivity.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 15,
+    "domain": "Storage",
+    "topic": "Storage protection",
+    "prompt": "Which feature keeps previous versions of a blob when the blob is overwritten?",
+    "options": {
+      "A": "LRS",
+      "B": "Storage metrics",
+      "C": "Blob versioning",
+      "D": "Blob lifecycle management"
+    },
+    "answer": "C",
+    "explanation": "Blob versioning maintains earlier versions on overwrite or deletion events as supported by its configuration.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 16,
+    "domain": "Storage",
+    "topic": "Storage tooling",
+    "prompt": "Which Microsoft tool is designed for transferring large volumes of data to or from Azure Storage using the command line?",
+    "options": {
+      "A": "Azure Bastion",
+      "B": "Network Watcher",
+      "C": "Azure Advisor",
+      "D": "AzCopy"
+    },
+    "answer": "D",
+    "explanation": "AzCopy is the command-line utility for transferring data to and from Azure Storage.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 17,
+    "domain": "Compute",
+    "topic": "VM availability",
+    "prompt": "You require VM instances to be placed in separate physical datacenters within a supported Azure region. Which deployment approach meets this requirement?",
+    "options": {
+      "A": "Availability zones",
+      "B": "A single availability set",
+      "C": "A resource group",
+      "D": "One proximity placement group"
+    },
+    "answer": "A",
+    "explanation": "Availability zones are physically separate datacenter groupings within a region; availability sets distribute VMs across fault and update domains within a datacenter.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 18,
+    "domain": "Compute",
+    "topic": "VM scale sets",
+    "prompt": "A web workload needs the number of VMs to rise automatically when CPU utilization increases. What should you configure?",
+    "options": {
+      "A": "An Azure DNS zone",
+      "B": "Virtual Machine Scale Sets autoscale rules",
+      "C": "A resource lock",
+      "D": "Azure Policy tags"
+    },
+    "answer": "B",
+    "explanation": "VMSS autoscale rules adjust instance count using metrics and thresholds.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 19,
+    "domain": "Compute",
+    "topic": "App Service",
+    "prompt": "You need to validate a new web app version before exchanging it with production with minimal downtime. Which feature helps?",
+    "options": {
+      "A": "Recovery Services vaults",
+      "B": "Storage account access keys",
+      "C": "Deployment slots",
+      "D": "Resource groups"
+    },
+    "answer": "C",
+    "explanation": "App Service deployment slots support staged releases and slot swaps on supported App Service tiers.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 20,
+    "domain": "Compute",
+    "topic": "App Service",
+    "prompt": "A production App Service must use HTTPS with a custom domain. What is required?",
+    "options": {
+      "A": "Configure a VM availability set",
+      "B": "Create a managed disk",
+      "C": "Enable Network Watcher",
+      "D": "Bind a valid TLS certificate to the custom hostname"
+    },
+    "answer": "D",
+    "explanation": "Custom HTTPS on App Service requires a valid TLS certificate binding for the hostname.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 21,
+    "domain": "Compute",
+    "topic": "Infrastructure as Code",
+    "prompt": "You want declarative, repeatable deployments of Azure resources with a concise Azure-native language. What should you choose?",
+    "options": {
+      "A": "Bicep",
+      "B": "KQL",
+      "C": "DNS TXT records",
+      "D": "Network Watcher"
+    },
+    "answer": "A",
+    "explanation": "Bicep is a declarative Azure infrastructure-as-code language that compiles to ARM templates.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 22,
+    "domain": "Compute",
+    "topic": "VM disks",
+    "prompt": "You need a persistent managed data volume attached to an Azure VM. Which resource is appropriate?",
+    "options": {
+      "A": "Application Security Group",
+      "B": "Managed data disk",
+      "C": "Temporary OS cache",
+      "D": "Availability zone"
+    },
+    "answer": "B",
+    "explanation": "Azure managed data disks provide persistent block storage for Azure virtual machines.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 23,
+    "domain": "Compute",
+    "topic": "Containers",
+    "prompt": "Which service runs a container quickly in Azure without managing an orchestrator cluster?",
+    "options": {
+      "A": "Azure DNS",
+      "B": "Azure Site Recovery",
+      "C": "Azure Container Instances",
+      "D": "Azure Files"
+    },
+    "answer": "C",
+    "explanation": "Azure Container Instances runs containers directly without managing VMs or Kubernetes clusters.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 24,
+    "domain": "Compute",
+    "topic": "VM access",
+    "prompt": "A Windows Azure VM needs secure RDP access without assigning it a public IP address. Which service should you use?",
+    "options": {
+      "A": "Azure DNS",
+      "B": "Azure Front Door",
+      "C": "Azure Advisor",
+      "D": "Azure Bastion"
+    },
+    "answer": "D",
+    "explanation": "Azure Bastion supports browser-based RDP or SSH access over private IP without a public IP on each VM.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 25,
+    "domain": "Compute",
+    "topic": "Deployment troubleshooting",
+    "prompt": "An ARM template creates a subnet and then a NIC in that subnet. How do you ensure the NIC deployment waits for the subnet?",
+    "options": {
+      "A": "Declare the dependency between resources",
+      "B": "Put both resources in the same tag",
+      "C": "Enable backup on the VM",
+      "D": "Use a public IP"
+    },
+    "answer": "A",
+    "explanation": "Resource dependencies control ARM deployment ordering when one resource relies on another.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 26,
+    "domain": "Compute",
+    "topic": "VM encryption",
+    "prompt": "A security policy requires encryption of both temporary disks and caches on supported Azure VMs. Which feature addresses this?",
+    "options": {
+      "A": "Azure Policy tags",
+      "B": "Encryption at host",
+      "C": "VNet peering",
+      "D": "Availability sets"
+    },
+    "answer": "B",
+    "explanation": "Encryption at host can encrypt supported VM temporary disks and caches in addition to relevant managed disk data.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 27,
+    "domain": "Networking",
+    "topic": "Network security",
+    "prompt": "You must permit inbound HTTPS and deny unsolicited inbound RDP at a subnet boundary. What should you configure?",
+    "options": {
+      "A": "Azure Backup policies",
+      "B": "Management group tags",
+      "C": "Network security group rules",
+      "D": "Blob lifecycle rules"
+    },
+    "answer": "C",
+    "explanation": "Network security groups filter inbound and outbound traffic using prioritized security rules.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 28,
+    "domain": "Networking",
+    "topic": "Private endpoints",
+    "prompt": "An Azure PaaS service should be reachable using a private IP in your virtual network. Which feature is designed for this?",
+    "options": {
+      "A": "Public load balancer",
+      "B": "Azure Traffic Manager",
+      "C": "Azure Resource Lock",
+      "D": "Private endpoint"
+    },
+    "answer": "D",
+    "explanation": "Private endpoints give private network interfaces for supported Azure PaaS services.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 29,
+    "domain": "Networking",
+    "topic": "VNet peering",
+    "prompt": "Two Azure VNets must communicate privately over the Microsoft backbone. What should you configure?",
+    "options": {
+      "A": "Virtual network peering",
+      "B": "A storage SAS",
+      "C": "An Azure budget",
+      "D": "Blob versioning"
+    },
+    "answer": "A",
+    "explanation": "VNet peering connects virtual networks through Azure backbone connectivity.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 30,
+    "domain": "Networking",
+    "topic": "Network Watcher",
+    "prompt": "A VM cannot reach a service endpoint. Which Azure tool can help test connectivity from a source to a destination?",
+    "options": {
+      "A": "Resource locks",
+      "B": "Network Watcher Connection troubleshoot",
+      "C": "Azure Cost Management",
+      "D": "Azure Policy initiatives"
+    },
+    "answer": "B",
+    "explanation": "Network Watcher connectivity tools help diagnose reachability between endpoints.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 31,
+    "domain": "Networking",
+    "topic": "Routing",
+    "prompt": "Traffic from a subnet must traverse a network virtual appliance. What should you use to specify the next hop?",
+    "options": {
+      "A": "A SAS token",
+      "B": "Blob soft delete",
+      "C": "User-defined route (UDR)",
+      "D": "A custom domain SSL binding"
+    },
+    "answer": "C",
+    "explanation": "A route table with a user-defined route can direct traffic to a virtual appliance next hop.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 32,
+    "domain": "Networking",
+    "topic": "DNS",
+    "prompt": "You need private DNS resolution for a private endpoint from linked VNets. Which resource is typically used?",
+    "options": {
+      "A": "Public DNS A record only",
+      "B": "Storage firewall",
+      "C": "Azure budget",
+      "D": "Azure Private DNS zone"
+    },
+    "answer": "D",
+    "explanation": "Azure Private DNS zones, linked appropriately, can provide private endpoint name resolution.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 33,
+    "domain": "Networking",
+    "topic": "Load balancing",
+    "prompt": "Several Azure VMs serve TCP traffic behind a single frontend IP. Which service provides Layer 4 load balancing?",
+    "options": {
+      "A": "Azure Load Balancer",
+      "B": "Azure Storage Explorer",
+      "C": "Azure Key Vault",
+      "D": "Microsoft Entra SSPR"
+    },
+    "answer": "A",
+    "explanation": "Azure Load Balancer operates at Layer 4 and distributes TCP/UDP traffic to healthy backend instances.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 34,
+    "domain": "Networking",
+    "topic": "NSG evaluation",
+    "prompt": "An NSG on a subnet allows port 443, but the NIC-level NSG denies port 443. Is inbound traffic allowed?",
+    "options": {
+      "A": "Only when a public IP exists",
+      "B": "Yes, subnet rule overrides NIC",
+      "C": "No, both NSG evaluations must permit the flow",
+      "D": "Yes, NIC NSGs apply only outbound"
+    },
+    "answer": "C",
+    "explanation": "For inbound connections, applicable subnet and NIC NSG rules both participate; a deny at either scope blocks traffic.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 35,
+    "domain": "Monitoring and backup",
+    "topic": "Azure Monitor",
+    "prompt": "You need an email alert when average CPU usage of a VM exceeds a threshold. What should you configure?",
+    "options": {
+      "A": "Blob versioning",
+      "B": "A storage SAS",
+      "C": "Metric alert with an action group",
+      "D": "An Azure Policy tag"
+    },
+    "answer": "C",
+    "explanation": "Azure Monitor metric alerts evaluate resource metrics; action groups control notification and automation targets.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 36,
+    "domain": "Monitoring and backup",
+    "topic": "Log Analytics",
+    "prompt": "Which query language is used to analyze Azure Monitor Logs?",
+    "options": {
+      "A": "Bicep",
+      "B": "YAML only",
+      "C": "T-SQL only",
+      "D": "KQL"
+    },
+    "answer": "D",
+    "explanation": "Kusto Query Language (KQL) is used for querying Log Analytics data.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 37,
+    "domain": "Monitoring and backup",
+    "topic": "Azure Backup",
+    "prompt": "You need to protect an Azure VM with scheduled backups and retention. What should you configure?",
+    "options": {
+      "A": "Recovery Services vault and backup policy",
+      "B": "An NSG rule",
+      "C": "A resource tag",
+      "D": "A private DNS zone"
+    },
+    "answer": "A",
+    "explanation": "Azure VM backups use a Recovery Services vault and a policy for schedule and retention.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 38,
+    "domain": "Monitoring and backup",
+    "topic": "Azure Site Recovery",
+    "prompt": "A production VM needs disaster recovery orchestration to a secondary region. Which service is built for this?",
+    "options": {
+      "A": "Azure Policy",
+      "B": "Azure Site Recovery",
+      "C": "Azure Advisor",
+      "D": "Azure DNS"
+    },
+    "answer": "B",
+    "explanation": "Azure Site Recovery replicates protected workloads and orchestrates failover and recovery.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 39,
+    "domain": "Monitoring and backup",
+    "topic": "Diagnostics",
+    "prompt": "You want to investigate network flows and connectivity for an Azure VM. Which service provides network troubleshooting capabilities?",
+    "options": {
+      "A": "Microsoft Entra SSPR",
+      "B": "Azure Files",
+      "C": "Azure Network Watcher",
+      "D": "Azure Policy compliance"
+    },
+    "answer": "C",
+    "explanation": "Network Watcher includes diagnostics such as IP flow verification, next hop, and connectivity troubleshooting.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 40,
+    "domain": "Monitoring and backup",
+    "topic": "Log collection",
+    "prompt": "You want Azure resource diagnostic data sent to a Log Analytics workspace. What should you configure?",
+    "options": {
+      "A": "An availability set",
+      "B": "A resource group lock",
+      "C": "A storage lifecycle rule",
+      "D": "Diagnostic settings"
+    },
+    "answer": "D",
+    "explanation": "Diagnostic settings route supported resource platform logs and metrics to destinations such as Log Analytics.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 41,
+    "domain": "Monitoring and backup",
+    "topic": "Backup types",
+    "prompt": "A team asks for the service specifically intended to orchestrate a regional disaster recovery failover, not just create recovery points. Which should you use?",
+    "options": {
+      "A": "Azure Site Recovery",
+      "B": "Azure Backup",
+      "C": "Azure Advisor",
+      "D": "Storage Explorer"
+    },
+    "answer": "A",
+    "explanation": "Site Recovery focuses on workload replication and failover orchestration. Azure Backup focuses on backups and recovery points.",
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": 42,
+    "domain": "Monitoring and backup",
+    "topic": "Monitoring",
+    "prompt": "You want to inspect performance trends and identify infrastructure usage over time. Which Azure service should you start with?",
+    "options": {
+      "A": "Azure Policy exemptions",
+      "B": "Azure Monitor metrics",
+      "C": "Entra ID SSPR",
+      "D": "Storage SAS"
+    },
+    "answer": "B",
+    "explanation": "Azure Monitor collects and exposes platform and guest telemetry, including metrics and log data.",
+    "difficulty": "Intermediate"
+  }
+]

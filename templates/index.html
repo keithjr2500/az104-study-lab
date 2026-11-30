@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Personal AZ-104 Microsoft Azure Administrator scenario quiz with explanations and weak-area practice.">
+  <title>AZ-104 Study Lab · Azure Administrator Practice</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="logo">AZ</span><div><b>AZ-104 Study Lab</b><small>Azure Administrator · Personal practice project</small></div></div><button id="theme" class="text-button" type="button">☾ Dark mode</button></header>
+<main class="layout">
+  <section class="intro"><p class="eyebrow">BUILD · PRACTICE · PASS</p><h1>Make Azure knowledge <em>stick.</em></h1><p>Practice real-world administration scenarios across the five AZ-104 exam domains. Get instant explanations, track weak areas, and return to missed questions.</p><p class="source">Based on the <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104" target="_blank" rel="noopener noreferrer">Microsoft Learn AZ-104 skills measured</a> (April 17, 2026). Independent, original practice questions; not official Microsoft exam questions.</p></section>
+  <section class="toolbar" aria-label="Quiz settings"><div class="field"><label for="domain">Exam domain</label><select id="domain"><option value="all">All five domains</option></select></div><div class="field"><label for="mode">Practice mode</label><select id="mode"><option value="all">All questions</option><option value="bookmarks">Saved questions</option><option value="wrong">Missed questions</option></select></div><div class="field"><label for="count">Quiz length</label><select id="count"><option value="10">10 questions</option><option value="20">20 questions</option><option value="40">40 questions</option></select></div><button id="restart" class="btn secondary" type="button">New randomized quiz ↻</button></section>
+  <section class="dashboard" aria-label="Progress"><div><span>QUESTION</span><strong id="counter">0 / 0</strong></div><div><span>CURRENT QUIZ</span><strong id="score">0 correct</strong></div><div><span>OVERALL ACCURACY</span><strong id="accuracy">—</strong></div><div><span>REVIEW QUEUE</span><strong id="review-count">0</strong></div></section>
+  <section id="quiz" class="quiz" aria-live="polite"><div class="loading">Loading practice questions…</div></section>
+  <nav class="actions" aria-label="Question navigation"><button id="previous" class="btn secondary" type="button">← Previous</button><button id="bookmark" class="btn secondary" type="button">☆ Save question</button><button id="next" class="btn primary" type="button">Next question →</button></nav>
+  <section class="domain-progress"><h2>Your performance by exam domain</h2><div id="breakdown" class="breakdown"></div><button id="reset" class="reset" type="button">Reset study history</button></section>
+  <p class="privacy">Scores and saved questions stay in this browser only · No sign-in · No Azure account required</p>
+</main>
+<footer>Personal AZ-104 Study Lab · Built with Flask, SQLite, HTML, CSS, JavaScript and Docker</footer>
+<script src="/static/js/app.js" defer></script>
+</body></html>

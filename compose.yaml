@@ -1,0 +1,10 @@
+services:
+  quiz:
+    build: .
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - quiz_data:/app/data
+    restart: unless-stopped
+volumes:
+  quiz_data:
